@@ -18,6 +18,7 @@ pihka/app/database/*.pmtiles
 pihka/app/assets/*
 !pihka/app/assets/.gitkeep
 !pihka/app/assets/logo/
+!pihka/app/assets/covers/
 .DS_Store
 *.log
 
