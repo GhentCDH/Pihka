@@ -22,3 +22,6 @@ pihka/app/assets/*
 .DS_Store
 *.log
 
+
+# Built by `just build-paper`
+/paper.pdf
