@@ -1,9 +1,9 @@
 # Third-party notices
 
-## @sqlite.org/sqlite-wasm 3.53.4-build2
+## @sqlite.org/sqlite-wasm 3.54.1-build1
 
-The locked npm package identifies upstream commit `b30a8a19cab9a7928ac6b44bbc91f0b65e56324d`.
-Its [package manifest](https://github.com/sqlite/sqlite-wasm/blob/b30a8a19cab9a7928ac6b44bbc91f0b65e56324d/package.json)
+The locked npm package identifies upstream commit `d720c07b87731b737fac4d6bab43d460d90b1fa2`.
+Its [package manifest](https://github.com/sqlite/sqlite-wasm/blob/d720c07b87731b737fac4d6bab43d460d90b1fa2/package.json)
 declares `Apache-2.0`. The npm archive and that source tree omit a standalone
 license file. The complete license text below comes from the
 [Apache Software Foundation](https://www.apache.org/licenses/LICENSE-2.0.txt).

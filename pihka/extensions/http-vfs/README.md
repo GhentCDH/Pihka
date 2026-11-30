@@ -141,7 +141,7 @@ the extension is not a replacement for publishing appropriate indexes.
 
 ## Dependencies and Maintenance
 
-`deps.json` pins the official SQLite WASM distribution at `3.53.4-build2`, the ISC-licensed
+`deps.json` pins the official SQLite WASM distribution at `3.54.1-build1`, the ISC-licensed
 `sqlite-wasm-http` 1.2.0 VFS, and the ISC-licensed `lru-cache` 7.18.3 browser module.
 Only the needed VFS modules are imported, not the upstream worker pool or bundler
 entry. The separate worker uses the current official SQLite API.
