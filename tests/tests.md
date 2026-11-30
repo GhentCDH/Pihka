@@ -87,8 +87,8 @@ database is edited. Stop with Ctrl-C to remove the temporary fixture.
 
 Chrome DevTools MCP is an available interactive browser-testing capability. Its
 connection was verified with `list_pages` during this refactor. Connection alone
-is not evidence that application scenarios passed; record actual outcomes in
-`TASKS.md` with the test date, mode, URL, and relevant artifacts.
+is not evidence that application scenarios passed; record actual outcomes (test
+date, mode, URL, relevant artifacts) in the pull request or commit message.
 
 Use page listing/creation/navigation to select a dedicated test page. Use
 accessibility snapshots to identify controls, then MCP click, fill, and key tools
