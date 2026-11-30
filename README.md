@@ -1,6 +1,6 @@
 # ⛁ Pihka - Sustainable Data Publishing
 
-A sustainable data publishing platform for digital humanities research or other data. A proof-of-concept prototype.
+A sustainable data publishing platform for digital humanities research or other data. Browsable, searchable data, no back-end to maintain!
 
 ## What it does
 
@@ -17,13 +17,22 @@ Pihka lets you publish SQLite databases as interactive, searchable websites. Dro
 ## Why
 
 Digital humanities projects need data publishing solutions that:
-- Work on any static hosting (GitHub Pages, S3, university servers)
-- Remain accessible for **decades** without maintenance
-- Use archival-friendly formats (SQLite is Library of Congress recommended)
 
-## Deployment
+- Remains accessible for **decades** without maintenance
+- Use archival-friendly formats (SQLite is Library of Congress recommended)
+- Is easy to deploy on low-cost static file hosts. github pages is free!
+- Does not need constant updates and care to keep running. A way out of daily updates of server layers for yet another AI exploit..
+- Is extendable a stable core with common functionality and data presentation ways which is easy - with an LLM - to extend with project specific views, front-pages, data viewers.
+
+
+## Simple deployment  - Using your own data
 
 Simply configure your app and copy the `pihka` folder contents to your http server.
+
+
+0. Download the Pihka repository 
+1. Place your `.sqlite` file in `app/database`
+2. Edit `app/config.json` with a text editor to point to he location of the database, set the .
 
 
 ## Quick start development
@@ -50,19 +59,11 @@ The development server supplies weak ETags, so the demo explicitly uses
 reload after preparation. For deployment, publish a new versioned database URL
 for each revision, or use a host with strong ETags and remove that option.
 
-### Database version
 
-Set `"databaseVersion": "2026.10.14"` in `app/config.json` to request the
-database as `sample.db?v=2026.10.14`. Serve the file with a long cache lifetime
-(the included `Caddyfile` does). After you update the database, change the
-version string: browsers keep the cached copy until the version changes.
 
-## Using your own data
 
-1. Place your `.sqlite` file in `app/database`
-2. Edit `app/config.json` to point to it
-3. Customize facets and views as needed
-4. Describe the dataset (see below)
+
+
 
 ### Describing your dataset
 
@@ -97,6 +98,8 @@ a `dataset` list, conventionally the preferred citation, the licence and a conta
 
 Menu pages (`app/menu.json`) remain available for longer texts such as instructions.
 
+
+
 ### Search in a perspective view
 
 A SQL-view perspective is searchable from its own filter sidebar when it sets `"fts": true` and has an
@@ -104,48 +107,9 @@ integer `id` column. On the read-only HTTP VFS source the index must already be 
 `npm run prepare-sample-db` after changing the config (and change `databaseVersion`). Indexed views are
 left out of the global search so their records are not listed twice.
 
-### Optional HTTP Range Access
-
-The default datasource downloads the SQLite file and queries it in memory.
-For larger, immutable published databases, the optional
-[HTTP VFS datasource](pihka/extensions/http-vfs/README.md) reads pages through
-HTTP range requests instead. It vendors its own dependencies, needs no build
-step, and requires a range-capable host. Search indexes and perspective views
-must already exist in the published database; this source is strictly read-only.
-Enable it with:
-
-```json
-"enginePlugins": ["extensions/http-vfs/http-vfs-component.js"],
-"datasource": { "type": "http-vfs", "options": { "immutable": true } }
-```
-
-# credits
-
-Styling: [Pico CSS](https://picocss.com/docs) via [Blades CSS' maintained Pico fork](https://blades.dev/css/pico/) (Pico itself is archived).
-
-Typefaces: Inter Tight and Instrument Sans (SIL Open Font License), self-hosted; see `pihka/core/THIRD-PARTY-NOTICES.md`.
 
 
-## License
-
-MIT
-
-## Architecture and testing
-
-The framework-independent query engine lives in `core/engine`; the UI registry, Preact runtime, and registered defaults live in `core/ui`. Configure engine modules with `enginePlugins` and presentation modules with `uiPlugins`. See [architecture and migration](ARCHITECTURE.md).
-
-Run `npm run test:engine` for contract/dependency checks and `npm test` for browser integration. `npm run test:browser` starts two deterministic local sites for interactive testing: plain download and real HTTP VFS. [Testing documentation](tests/tests.md) includes the Chrome DevTools MCP functional workflow and evidence checklist.
-
-## Vendoring and maintenance
-
-Use Node 22.13 or newer. `npm run vendorize` reproduces committed dependency locks;
-`npm run vendorize:check` verifies them offline. Dependency upgrades are explicit:
-`npm run vendorize -- --update`. Each extension remains self-contained.
-See [script architecture and commands](scripts/README.md) for manifests, safe
-downloads, sample generation and basemap selection. `npm run test:scripts` runs
-the maintenance-tool regression tests without changing published data.
-
-### Long text in tables and cards
+### Configuring: Long text in tables and cards
 
 Set a word limit per column in `app/config.json`, for example:
 
@@ -173,3 +137,54 @@ Desktop table browsing uses the screen below the header, with sticky column
 headings and scrolling rows. The footer is reachable below this workspace.
 Small screens and short windows retain normal page flow; wide tables can scroll
 horizontally when wrapping alone cannot fit their columns.
+
+
+
+### Optional HTTP Range Access
+
+The default datasource downloads the SQLite file and queries it in memory.
+For larger, immutable published databases, the optional
+[HTTP VFS datasource](pihka/extensions/http-vfs/README.md) reads pages through
+HTTP range requests instead. It vendors its own dependencies, needs no build
+step, and requires a range-capable host. Search indexes and perspective views
+must already exist in the published database; this source is strictly read-only.
+Enable it with:
+
+```json
+"enginePlugins": ["extensions/http-vfs/http-vfs-component.js"],
+"datasource": { "type": "http-vfs", "options": { "immutable": true } }
+```
+
+### A note on caching and data versions
+
+Set `"databaseVersion": "2026.10.14"` in `app/config.json` to request the
+database as `sample.db?v=2026.10.14`. Serve the file with a long cache lifetime
+(the included `Caddyfile` does). After you update the database, change the
+version string: browsers keep the cached copy until the version changes.
+
+# Credits
+
+Styling: [Pico CSS](https://picocss.com/docs) via [Blades CSS' maintained Pico fork](https://blades.dev/css/pico/) (Pico itself is archived).
+
+Typefaces: Inter Tight and Instrument Sans (SIL Open Font License), self-hosted; see `pihka/core/THIRD-PARTY-NOTICES.md`.
+
+
+## License
+
+MIT
+
+## Architecture and testing
+
+The framework-independent query engine lives in `core/engine`; the UI registry, Preact runtime, and registered defaults live in `core/ui`. Configure engine modules with `enginePlugins` and presentation modules with `uiPlugins`. See [architecture and migration](ARCHITECTURE.md).
+
+Run `npm run test:engine` for contract/dependency checks and `npm test` for browser integration. `npm run test:browser` starts two deterministic local sites for interactive testing: plain download and real HTTP VFS. [Testing documentation](tests/tests.md) includes the Chrome DevTools MCP functional workflow and evidence checklist.
+
+## Vendoring and maintenance
+
+Use Node 22.13 or newer. `npm run vendorize` reproduces committed dependency locks;
+`npm run vendorize:check` verifies them offline. Dependency upgrades are explicit:
+`npm run vendorize -- --update`. Each extension remains self-contained.
+See [script architecture and commands](scripts/README.md) for manifests, safe
+downloads, sample generation and basemap selection. `npm run test:scripts` runs
+the maintenance-tool regression tests without changing published data.
+

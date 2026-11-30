@@ -1,63 +1,79 @@
-# Pihka - Sustainable data publication platform
+---
+title: 'Pihka: a sustainable data publication platform'
+tags:
+- Digital humanities
+- Research data publication
+- Software sustainability
+- SQLite
+- JavaScript
+- Static websites
+authors:
+- name: Joren Six
+  orcid: 0000-0001-7671-1907
+  affiliation: 1
+affiliations:
+- name: Ghent Centre for Digital Humanities, Ghent University, Belgium
+  index: 1
+date: "30 November 2026"
+bibliography: paper.bib
+---
 
 ## Abstract
 
-
+Digital humanities projects often end with a valuable research data set and no budget to keep the software that presents it running. Static data dumps preserve such data but are hard to browse or explore. Live web applications make the data easy to browse, filter and explore, but decay without maintenance. This paper presents design choices for data publication software that assumes a *zero maintenance budget*, and their implementation in Pihka. Pihka produces an archivable interactive web application around a SQLite database. There is no back-end to maintain. It offers faceted and full-text search, maps, IIIF and text annotation views, and data export, and can be extended through a component registry. The IPEM archive of early electronic music shows a project moving from a maintenance-heavy web application to a single, statically hosted, archivable folder.
 
 ## Introduction
 
-The results of many digital humanities research projects are captured in a research database or data set. Researchers can spend years compiling lists of annotations, historical social networks, metadata on coin finds, and so forth. The main outcome of such research is the research data itself, together with the research questions that can be answered with that data.
+The results of many digital humanities research projects are captured in a *research data set*. Researchers can spend years compiling lists of annotations, historical social networks, metadata on coin finds, and so forth. An important outcome of such research is the research data itself, the data often forms a meaningful contribution to a research community which can be further built upon.
 
-The *afterlife* of research data can take several forms. Publishing a static dump on a research data platform already makes the data reusable and is good practice. Unfortunately, static data dumps are not very attractive. Browsing, filtering or searching through a static data dump is not straightforward. Getting a feel for the data is difficult, even with metadata documentation.
+The *afterlife* of research data can take several forms. Publishing a static dump on a research data platform already makes the data reusable and is already good practice. Unfortunately, static data dumps are murky. Browsing, filtering or searching through a static data dump is not straightforward. Getting a feel for the data is difficult, even with clear metadata documentation.
 
-An alternative is to keep a software environment alive where data can be accessed, browsed and queried. The reality of hosting databases, back-ends, microservices, or other 'live' services is that there are *costs associated with maintenance*: upkeep, security upgrades, monitoring, and so on. These costs should be avoided, since the reality of project funding is that, once a project is completed, there is effectively no budget for maintenance. Keeping infrastructure with real running costs while having no budget is not sustainable. Over time, the result is a graveyard of DH projects and, even worse, inaccessible research data.
+An alternative is to keep a software environment alive where data can be accessed, browsed and queried. The reality of hosting databases, back-ends, microservices, or other 'live' services is that there are *costs associated with maintenance*: upkeep, security upgrades, monitoring, and so on. These costs should be avoided, since the reality of project funding is that, once a project is completed, there is effectively no budget for maintenance. Keeping infrastructure with real running costs while having no budget is not sustainable. Over time, the result is a graveyard of DH projects and, even worse, inaccessible research data [@andreose2025life; @cummings2023academics]. In the current transition where bugs and exploits are found - almost daily - in all layers of web applications, the maintenance cost is much higher than only a few years ago [see also @holmes2023introduction].
 
-The reality of a *zero maintenance budget* should be an integral part of *the design of sustainable data publication software*. There is a need for a platform which goes beyond a static data dump and presents data in an attractive way, with the functionality expected from a data publishing platform: faceted search, full-text search, data exploration and extendable data visualisation, while keeping maintenance costs virtually zero. This paper presents a set of software design choices for a sustainable data publication platform, together with an open-source implementation in the form of the Pihka platform.
-
-
-## Requirements and sustainable software
-
-Some hallmarks of sustainable software systems in general are:
-
-* Accessible documentation.
-* Ease of deployment and migration.
-* Only strategic dependencies on other software, and no dependencies on external services.
-* Low cost to keep running: no back-end.
-* Avoiding esoteric or experimental technologies which need specialised, rare expertise.
+The reality of a *zero maintenance budget* should be an integral part of *the design of sustainable data publication software*. There is a need for a platform which goes beyond a static data dump and presents data in an attractive way, with the functionality expected from a data publishing platform: faceted search, full-text search, a mapping solution, data exploration and extendable data visualisation, while keeping maintenance costs virtually zero. This paper presents a set of software design choices for a sustainable data publication platform, together with an open-source implementation in the form of the Pihka platform.
 
 
-A different set of principles, described by the Endings project (principles 2.2.1), also serves as inspiration:
+Pihka means resin in Finnish. The metaphor is that resin captures the data and allows it to survive far into the future. The Finnish name also refers to Sampo-UI, which inspired Pihka (see Related software). Pihka does not optimise for bandwidth but for ease of use, clarity and limited dependencies. Figures 1 and 2 show the Pihka demo publication.
 
-* **Data**: stored in open formats with verified integrity and accuracy over the life of the project.
-* **Documentation**: clearly documented data models (field names, descriptions, controlled values) kept with the data as static documentation, alongside clear rights and intellectual property documentation (using open licences like Creative Commons, GNU, BSD, or MPL where possible).
-* **Processing**: workflows and code are treated as contingent; they are not expected to have long-term longevity on their own, though they are aligned with the data and product principles where possible.
-* **Products**: end-user outputs (such as websites or print documents) are built as static sites with no server-side software (no databases, PHP, or Python), no boutique technologies (relying on standards like HTML5, CSS, and JavaScript), no external library or service dependencies (such as jQuery, Bootstrap, or external search widgets), and no query strings (using simple URLs for each entity).
-* **Release management**: structured versioning and archiving practices, so that static outputs remain citable and preserved.
+![The home page of the Pihka demo (https://ghentcdh.github.io/Pihka/).](paper/images/screenshot-home.png){alt="The Pihka demo home page: dataset title and description, a search box over the whole database, curated views and the tables in the dataset."}
 
-Both sets of principles were taken into account while designing Pihka. We add SQLite to the list of technologies to use: it is an archival standard and has several open-source implementations in different programming languages. Pihka assumes a read-only setting focused on data publishing, data exploration and data description, with a database of limited size.
+![A faceted list view in the Pihka demo, filtered on one category.](paper/images/screenshot-table.png){alt="A Pihka list view: facets in the sidebar (author, year range, categories), the filtered results as a table, and view switches for table, cards, export and map."}
+
+## Related software
+
+Pihka is inspired by Sampo-UI [@ikkala2022sampo], a framework for semantic portals that offers faceted search across multiple views of SPARQL data, with integrated visualisations. It shares ideas At GhentCDH, Sampo-UI is combined with Ontop, a virtual knowledge graph system, to publish existing relational databases through a SPARQL endpoint [@six2026sampoui]. This setup still needs a SPARQL endpoint, a Node.js back-end and a database server, each with its own maintenance. Pihka keeps Sampo-UI's faceted perspectives on the data, but drops the server side.
+
+Conceptually Pihka shares ideas with Datasette [@datasette]. Datasette also turns SQLite databases into browsable, queryable websites. However, it requires an active Python back-end, which needs update cycles for the server, Python and its plugins. This goes against a core philosophy of Pihka: avoiding a back-end.
+
+Static sites, as advocated by the Endings project [@endings], are often built once. A build step transforms the data into static HTML pages, and changing the data means rebuilding the site. Pihka sits in between. Its structure and JavaScript are static and need no build step, but the pages are generated in the browser from the database. The SQLite file can be replaced by an updated or extended version without touching the code. In that sense a Pihka publication is not static: the data can change, while the software stays the same.
 
 
-## Pihka software architecture
 
-Pihka means resin in Finnish. The metaphor is that resin captures the data and allows it to survive far into the future. The Finnish name also refers to the inspiration for this project: Sampo-UI, a project which visualises DH data using SPARQL endpoints.
+## Pihka software architecture - Requirements and sustainable software
 
-Pihka does not optimise for bandwidth but for ease of use, clarity and limited dependencies.
+Pihka draws on two sets of principles: general hallmarks of sustainable software [@venters2018software; @venters2023sustainable] and the Endings project principles for digital humanities products [@endings]. Combined and narrowed to the publication of research data, they become:
 
-![The Pihka demo home page: dataset title and description, a search box over the whole database, curated views and the tables in the dataset.](paper/images/screenshot-home.png)
+* **Open, archival data**: the data is a single SQLite file, an open format recommended for archiving with several independent implementations.
+* **No back-end**: a publication is a set of static files. There is no server-side software, database server or external service to keep running.
+* **Few, strategic dependencies**: standard browser technologies (HTML, CSS, JavaScript) and a small number of libraries, vendored with the publication. No CDNs, external libraries or third-party services.
+* **No boutique technologies**: common, well-documented technologies that need no specialised, rare expertise, and no build step, bundler or transpiler.
+* **Easy deployment and migration**: publishing or moving a publication means copying a folder to any static host.
+* **Documentation kept with the data**: data model, descriptions, licences and credits are published next to the data.
+* **Stable URLs**: every record and every view, including filters and search, has its own URL that can be cited and bookmarked.
+* **Data outlives code**: the code is treated as contingent. The data stays usable without it and can be downloaded in full.
+* **Release and archive as a whole**: data, code and media form one versioned folder that can be archived and cited.
 
-*Figure 1. The home page of the Pihka demo (https://ghentcdh.github.io/Pihka/).*
+Pihka assumes a read-only setting focused on data publishing, data exploration and data description, with a database of limited size.
 
-![A Pihka list view: facets in the sidebar (author, year range, categories), the filtered results as a table, and view switches for table, cards, export and map.](paper/images/screenshot-table.png)
-
-*Figure 2. A faceted list view in the Pihka demo, filtered on one category.*
+Extensions register list views, detail views, cell renderers and facets in the same registries as core, so they can add new views or override core ones. The extensions below ship with Pihka.
 
 ### Core: JavaScript programming language
 
-Browsers serve as a stable platform with a good track record of backwards compatibility.
+Browsers serve as a stable platform with a good track record of backwards compatibility, and JavaScript itself runs on many independent engines, including lightweight ones [@wu2023empirical].
 
-Bundleless JavaScript: modern JavaScript libraries like React, Vue and Lit offer a great deal of functionality, but this comes at the cost of an explosion of dependencies on bundlers, ecosystems and tooling.
+Modern JavaScript libraries like React, Vue and Lit offer a great deal of functionality, but this comes at the cost of an explosion of dependencies on bundlers, ecosystems and tooling. Pihka is *bundleless*: the source files are served to the browser as they are.
 
-We make the radical choice of targeting plain JavaScript and a limited set of documented browser APIs, which avoids hard coupling to a browser rendering engine and its dependencies. The cost is, of course, that some functionality available in frameworks is duplicated and needs to be maintained by the project itself. Having a clear scope and focus should keep this duplicated functionality in check and protect Pihka against software erosion.
+We make the radical choice of targeting plain JavaScript and a limited set of documented browser APIs, which avoids hard coupling to a browser rendering engine and its dependencies. The cost is, of course, that some functionality available in frameworks is duplicated and needs to be maintained by the project itself. Having a clear scope and focus should keep this duplicated functionality in check and protect Pihka against software erosion. The one exception is Preact, a small rendering library, which is vendored and used without transpilation.
 
 Examples of this approach are the browser-based image editor DPaint-js (<https://github.com/steffest/DPaint-js>) and the overview of modern bundleless JavaScript at <https://playfulprogramming.com/posts/modern-js-bundleless>.
 
@@ -68,11 +84,7 @@ We explicitly avoid TypeScript, since additional tooling is needed to transpile 
 
 ### Core: SQLite as relational database
 
-SQLite is a format recommended for archiving by the Library of Congress (<https://www.loc.gov/preservation/resources/rfs/data.html>).
-
-It is the most widely deployed database in the world.
-
-Several independent implementations can read its file format, for example Turso, written in Rust.
+SQLite is the most widely deployed database in the world, and its file format is recommended for archiving by the Library of Congress (<https://www.loc.gov/preservation/resources/rfs/data.html>). Several independent implementations can read it, for example Turso, written in Rust.
 
 ### Core: Independent query engine and replaceable user interface
 
@@ -84,19 +96,7 @@ The current UI uses vendored Preact without transpilation. Pihka's shell, pages,
 
 Engine and UI plugins have separate configuration lists and explicit registration functions. Registries belong to individual sessions, and a failed plugin installation does not leave partial registrations. This small set of boundaries avoids a general-purpose plugin framework while making the dependency graph testable. Architecture checks, real-browser tests for both datasources, and interactive checks verify the boundaries between the different Pihka layers and the user-facing behaviour.
 
-The IPEM archive (<https://ipem-archive.ugent.be/>) shows what this separation allows: it presents an archive of electronic music recordings with its own user interface, including tape timelines with audio playback.
-
-![The IPEM archive home page, with its own layout and navigation across works, composers, tapes, CDs, notebooks and instruments.](paper/images/screenshot-ipem-home.png)
-
-*Figure 3. The home page of the IPEM archive.*
-
-![A tape record in the IPEM archive: identifiers, a tape timeline with waveform and play button, and the segments on the tape.](paper/images/screenshot-ipem-tape.png)
-
-*Figure 4. A tape record in the IPEM archive, with a timeline of its segments and audio playback.*
-
-### Extendability
-
-Pihka allows registering components that show detail views or list views for (filtered) data in many forms. Both core UI functionality and extensions are registered in a registry in the same way, so that core views can be overridden or new views can be added.
+The IPEM archive, described in the use case below, shows what this separation allows: it has its own user interface on top of the Pihka engine.
 
 
 ### Extension: Mapping without external services
@@ -107,9 +107,7 @@ There is no dependency on external mapping services, expiring API keys or rate l
 
 The maps are built on Protomaps (<https://protomaps.com/>) and the associated PMTiles technology for static map hosting (<https://docs.protomaps.com/pmtiles/>).
 
-![A Pihka map view of authors: clustered markers on a locally hosted world basemap, with a location facet in the sidebar.](paper/images/screenshot-map.png)
-
-*Figure 5. The map extension in the Pihka demo, showing authors on a locally hosted PMTiles basemap.*
+![The map extension in the Pihka demo, showing authors on a locally hosted PMTiles basemap.](paper/images/screenshot-map.png){alt="A Pihka map view of authors: clustered markers on a locally hosted world basemap, with a location facet in the sidebar."}
 
 
 ### Extension: IIIF viewer
@@ -120,9 +118,7 @@ A selling point of IIIF is that archives allow image infrastructure reuse and im
 
 In practice, Pihka includes the lightweight IIIF viewer TIFY (<https://tify.rocks/>). The extension does not rely on external code but keeps everything local.
 
-![A record in the Pihka demo shown in the IIIF view: the TIFY viewer with page navigation and zoom controls above the record's related categories.](paper/images/screenshot-iiif.png)
-
-*Figure 6. The IIIF extension: a record's manifest opened in the TIFY viewer.*
+![The IIIF extension: a record's manifest opened in the TIFY viewer.](paper/images/screenshot-iiif.png){alt="A record in the Pihka demo shown in the IIIF view: the TIFY viewer with page navigation and zoom controls above the record's related categories."}
 
 
 ### Extension: Text annotation
@@ -131,121 +127,47 @@ Next to maps and images, annotations on text are another common type of data whi
 
 In practice, the extension uses the `@ghentcdh/annotated-text` library (<https://www.npmjs.com/package/@ghentcdh/annotated-text>) to highlight annotated spans in the text.
 
-![A text page in the Pihka demo with person names highlighted and a legend for the annotation types person and place.](paper/images/screenshot-annotations.png)
-
-*Figure 7. The text annotation extension, highlighting person and place annotations in a text.*
+![The text annotation extension, highlighting person and place annotations in a text.](paper/images/screenshot-annotations.png){alt="A text page in the Pihka demo with person names highlighted and a legend for the annotation types person and place."}
 
 
-### Extension: Custom machine-readable formats
+### Extension: other custom extensions and context dependent machine-readable formats
 
-Similar to views, Pihka should allow plugging in standard, field-related representations (XML formats, JSON formats, TEI documents, and so on) through components which yield this information.
+Extensions are not limited to views for people. With a suitable mapping, an extension can serve the same records in a machine-readable form used in the field: GeoJSON, a subset of TEI, IIIF manifests, or another representation that fits the data. Core already offers export as CSV, JSON and the full SQLite file.
+
+
+## Use case: the IPEM archive of early electronic music
+
+IPEM, the Institute for Psychoacoustics and Electronic Music, was founded in Ghent in 1963 as a joint venture of the Belgian broadcaster BRT and Ghent University. Until 1987 it was one of the most productive electronic music studios in Europe. Its archive holds about 1000 hours of electro-acoustic music on more than a thousand open-reel tapes: some 470 works by 92 composers, 39 of them Belgian. The studio's sketches, preparatory material and handwritten notebooks are part of it too.
+
+The archive has had three web applications. Around 2000, the tapes were digitised to CD and catalogued piece by piece in a relational database built on a work/version model [@leman2001ipem]. A PHP application on top of it let users browse the catalogue and order custom CDs. The source code of that application was archived, but the database was lost, along with much of the background information on the composers.
+
+The tapes were later digitised again at higher resolution, as one recording per tape side and without a catalogue. Duplicate detection with acoustic fingerprinting matched the new transfers to the old CD tracks, so the descriptions and track boundaries carried over [@bressan2017applications; @six2018applications]. The result was published as a standard Ruby on Rails application: a database, an application server and a reverse proxy, each layer needing maintenance. After ten years of limited upkeep, the application was no longer compatible with current versions of Rails, Ruby and its database. Keeping it running without a budget was not sustainable.
+
+The current version (<https://ipem-archive.ugent.be/>, Figures 6 and 7) is built on Pihka. The catalogue is a single SQLite file of about 5 MB, served as a static file next to the application, the audio and the scans. Only the operating system and a web server remain to be maintained. Pihka provides search, facets and data export (CSV, JSON or the full database). Custom components add tape timelines with waveforms and audio playback, cover galleries, and a notebook reader with machine-generated transcriptions. Database, code and media live in one folder that can be archived and copied as a whole, so the data can no longer be lost separately from the software that presents it.
+
+![The home page of the IPEM archive.](paper/images/screenshot-ipem-home.png){alt="The IPEM archive home page, with its own layout and navigation across works, composers, tapes, CDs, notebooks and instruments."}
+
+![A tape record in the IPEM archive, with a timeline of its segments and audio playback.](paper/images/screenshot-ipem-tape.png){alt="A tape record in the IPEM archive: identifiers, a tape timeline with waveform and play button, and the segments on the tape."}
+
+Several other projects at the Ghent Centre for Digital Humanities are migrating to Pihka for the same reason.
+
 
 ## Limitations and non-goals
 
-Pihka is made for presenting data, not for editing or managing it. It should be seen as a way to present data. Of course, it also has uses beyond publication, for example as a quick way to browse and check research data while a project is still running.
+Pihka is made for presenting data, not for editing or managing it. It also serves as a quick way to browse and check research data while a project is still running.
+
+A Pihka publication is, in Linked Open Data terms, a *data island*. It has a URL per record and offers its data for download, but has no SPARQL endpoint and does not link to other datasets. LOD has its own sustainability problem, however: it fails when SPARQL endpoints disappear or become so rate-limited that using them is a burden. With Linked Data Fragments [@verborgh2016tpf] and the Comunica query engine [@taelman2018comunica], the idea of static, maintainable back-ends is gaining traction in the LOD community as well.
+
+Maintenance is reduced, not removed. A web server and the operating system under it still need upkeep. These layers are generic and shared across many sites, and nothing project-specific needs updating. Free or low-cost static file hosts remove even this layer for the publisher.
+
+By default the complete database is downloaded before the first query, which limits publications to databases of moderate size. The optional HTTP range source shifts this limit but requires prebuilt indexes.
 
 
-### Bibliography
+## Conclusion
 
-*2018 Software sustainability: Research and practice from a software architecture viewpoint*
-Colin C. Venters, Rafael Capilla, Stefanie Betz, Birgit Penzenstadler, Tom Crick, Steve Crouch, Elisa Yumi Nakagawa, Christoph Becker, Carlos Carrillo
-@article{venters2018software,
-  title={Software sustainability: Research and practice from a software architecture viewpoint},
-  author={Venters, Colin C and Capilla, Rafael and Betz, Stefanie and Penzenstadler, Birgit and Crick, Tom and Crouch, Steve and Nakagawa, Elisa Yumi and Becker, Christoph and Carrillo, Carlos},
-  journal={Journal of Systems and Software},
-  volume={138},
-  pages={174--188},
-  year={2018},
-  publisher={Elsevier}
-}
+Pihka treats a zero maintenance budget as a design constraint rather than an afterthought. A SQLite file, plain JavaScript and vendored dependencies are enough for a publication with faceted search, maps, images and annotated text, served from any static host. The IPEM archive shows that a long-running project can move to this model and gain an archive in which data, software and media are kept together.
 
 
-Life and Death of DH Projects: A Preliminary Investigation of Their Lifecycles in Italy, Erica Andreose, Giorgia Crosilla, Remo Grillo, Gianmarco Spinaci
-@incollection{andreose2025life,
-  title={Life and Death of DH Projects: A Preliminary Investigation of Their Lifecycles in Italy},
-  author={Andreose, Erica and Crosilla, Giorgia and Grillo, Remo and Spinaci, Gianmarco and others},
-  booktitle={Diversit{\`a}, Equit{\`a} e Inclusione: Sfide e Opportunit{\`a} per l’Informatica Umanistica nell’Era dell’Intelligenza Artificiale, Proceedings del XIV Convegno Annuale AIUCD2025},
-  pages={575--580},
-  year={2025}
-}
+## References
 
-Endings Project
-https://endings.uvic.ca/principles.html
-
-
-M. Wu, W. Dong, Q. Zhao, Z. Pan and B. Hua, "An Empirical Study of Lightweight JavaScript Engines," *2023 IEEE 23rd International Conference on Software Quality, Reliability, and Security Companion (QRS-C)*, Chiang Mai, Thailand, 2023, pp. 413-422, doi: 10.1109/QRS-C60940.2023.00103.
-
-
-*2023 Sustainable software engineering: Reflections on advances in research and practice*
-Colin C. Venters, Rafael Capilla, Elisa Yumi Nakagawa, Stefanie Betz, Birgit Penzenstadler, Tom Crick, Ian Brooks
-@article{venters2023sustainable,
-  title={Sustainable software engineering: Reflections on advances in research and practice},
-  author={Venters, Colin C and Capilla, Rafael and Nakagawa, Elisa Yumi and Betz, Stefanie and Penzenstadler, Birgit and Crick, Tom and Brooks, Ian},
-  journal={Information and Software Technology},
-  volume={164},
-  pages={107316},
-  year={2023},
-  publisher={Elsevier}
-}
-
-
-Digital Humanities Quarterly special issue introduction
-@article{holmes2023introduction,
-  title={Introduction to Special Issue: Project Resiliency in the Digital Humanities.},
-  author={Holmes, Martin and Jenstad, Janelle and Huculak, J Matthew},
-  journal={DHQ: Digital Humanities Quarterly},
-  volume={17},
-  number={1},
-  year={2023}
-}
-
-Academics Retire and Servers Die: Adventures in the Hosting and Storage of Digital Humanities Projects
-https://dhq.digitalhumanities.org/vol/17/1/000669/000669.html
-@article{cummings2023academics,
-  title={Academics Retire and Servers Die: Adventures in the Hosting and Storage of Digital Humanities Projects.},
-  author={Cummings, James},
-  journal={DHQ: Digital Humanities Quarterly},
-  volume={17},
-  number={1},
-  year={2023}
-}
-
-
-The IPEM-archive Conservation and Digitalization Project, Marc Leman, Jelle Dierickx, Gaëtan Martens
-https://doi.org/10.1076/jnmr.30.4.389.7498
-@article{leman2001ipem,
-  title={The {IPEM}-archive Conservation and Digitalization Project},
-  author={Leman, Marc and Dierickx, Jelle and Martens, Ga{\"e}tan},
-  journal={Journal of New Music Research},
-  volume={30},
-  number={4},
-  pages={389--393},
-  year={2001},
-  publisher={Informa UK Limited},
-  doi={10.1076/jnmr.30.4.389.7498}
-}
-
-Applications of duplicate detection: linking meta-data and merging music archives. The experience of the IPEM historical archive of electronic music, Federica Bressan, Joren Six, Marc Leman
-https://doi.org/10.1145/3144749.3144759
-@inproceedings{bressan2017applications,
-  title={Applications of duplicate detection: linking meta-data and merging music archives: The experience of the {IPEM} historical archive of electronic music},
-  author={Bressan, Federica and Six, Joren and Leman, Marc},
-  booktitle={Proceedings of the 4th International Workshop on Digital Libraries for Musicology (DLfM '17)},
-  pages={45--48},
-  year={2017},
-  publisher={ACM},
-  doi={10.1145/3144749.3144759}
-}
-
-Applications of Duplicate Detection in Music Archives: From Metadata Comparison to Storage Optimisation, Joren Six, Federica Bressan, Marc Leman
-https://doi.org/10.1007/978-3-319-73165-0_10
-@incollection{six2018applications,
-  title={Applications of Duplicate Detection in Music Archives: From Metadata Comparison to Storage Optimisation},
-  author={Six, Joren and Bressan, Federica and Leman, Marc},
-  booktitle={Digital Libraries and Multimedia Archives (IRCDL 2018)},
-  series={Communications in Computer and Information Science},
-  pages={101--113},
-  year={2018},
-  publisher={Springer International Publishing},
-  doi={10.1007/978-3-319-73165-0_10}
-}
+see paper.bib bibliography.
