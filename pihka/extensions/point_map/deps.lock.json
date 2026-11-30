@@ -4,31 +4,31 @@
     "patchesHash": "f6b7e6cfe52a5ea0183e37b72a0332be962548962b2e1baba73138735d8ad5ec",
     "packages": {
         "maplibre-gl": {
-            "version": "6.14.0",
+            "version": "6.20.0",
             "files": {
                 "dist/maplibre-gl.mjs": {
-                    "sourceSha256": "244d36122c1398da3a8259817cc6d71e04321afe6404f32606b4b6c6cc4f26fb",
-                    "sha256": "244d36122c1398da3a8259817cc6d71e04321afe6404f32606b4b6c6cc4f26fb"
+                    "sourceSha256": "3e7652abcc851c11130c2cf8420466a6406fa21005b7dead60c3cbd822daf5f9",
+                    "sha256": "3e7652abcc851c11130c2cf8420466a6406fa21005b7dead60c3cbd822daf5f9"
                 },
                 "dist/maplibre-gl-worker.mjs": {
-                    "sourceSha256": "5f1e2f0e1624082b7e88a06e4c86085992b0f8c02929801e552f3f7a119856a9",
-                    "sha256": "5f1e2f0e1624082b7e88a06e4c86085992b0f8c02929801e552f3f7a119856a9"
+                    "sourceSha256": "03106a5a6e0cff7d459d36f6ca0c3fdea15cfcacec85b5ad19370a49512de598",
+                    "sha256": "03106a5a6e0cff7d459d36f6ca0c3fdea15cfcacec85b5ad19370a49512de598"
                 },
                 "dist/maplibre-gl-shared.mjs": {
                     "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
                     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                 },
                 "dist/maplibre-gl.css": {
-                    "sourceSha256": "bacba6a85a867fcf602f2ff88331b8acf7edf3fbd063a519888cfbff39970193",
-                    "sha256": "bacba6a85a867fcf602f2ff88331b8acf7edf3fbd063a519888cfbff39970193"
+                    "sourceSha256": "a90798a1953017790e590f7e1bd35ff103a8a4263972cb47290b78adf86f8c20",
+                    "sha256": "a90798a1953017790e590f7e1bd35ff103a8a4263972cb47290b78adf86f8c20"
                 },
                 "LICENSE.txt": {
                     "sourceSha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
                     "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
                 },
                 "package.json": {
-                    "sourceSha256": "7ede76f4070a3a304386c7db80189273931fa415ca481c255ca452d6c2bedb8c",
-                    "sha256": "7ede76f4070a3a304386c7db80189273931fa415ca481c255ca452d6c2bedb8c"
+                    "sourceSha256": "53371e081e0fae6eb4b0ca40e54cd2df1ec0bb3351b7aa5cf01eb83045d1b0df",
+                    "sha256": "53371e081e0fae6eb4b0ca40e54cd2df1ec0bb3351b7aa5cf01eb83045d1b0df"
                 }
             }
         },
