@@ -1,6 +1,6 @@
 {
     "@sqlite.org/sqlite-wasm": {
-        "version": "^3.53.4-build2",
+        "version": "^3.54.1-build1",
         "files": [
             "dist/index.mjs",
             "dist/sqlite3.wasm",
@@ -12,7 +12,7 @@
         }
     },
     "preact": {
-        "version": "^11.0.1",
+        "version": "^11.2.0",
         "files": [
             "dist/preact.mjs",
             "hooks/dist/hooks.mjs",

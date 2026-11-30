@@ -33,7 +33,7 @@
     "prettier": "^3.4.2"
   },
   "dependencies": {
-    "@sqlite.org/sqlite-wasm": "^3.53.4-build2",
-    "preact": "^11.0.1"
+    "@sqlite.org/sqlite-wasm": "^3.54.1-build1",
+    "preact": "^11.2.0"
   }
 }

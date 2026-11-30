@@ -7,7 +7,7 @@ const INDEXABLE_TYPES = new Set(["table", "view"]);
 // Tokenizer modes selectable via config.enrichment.fts. Trigram gives
 // substring ("autocomplete-like") matching; unicode61 matches whole words
 // but supports the full FTS5 query syntax (prefix*, NEAR, column:).
-// remove_diacritics on trigram needs SQLite >= 3.45 (vendored wasm is 3.51).
+// remove_diacritics on trigram needs SQLite >= 3.45 (vendored wasm is 3.54).
 const TOKENIZERS = {
     trigram: "trigram remove_diacritics 1",
     unicode61: "unicode61 remove_diacritics 2",
