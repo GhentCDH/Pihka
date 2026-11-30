@@ -1,24 +1,24 @@
 {
     "version": 1,
-    "manifestHash": "ab8db588ac3ee8db58af32f1e0c32cc54b9cb427f283e49291b9297875bc4d39",
+    "manifestHash": "e82df4746893d00c2c7907be3faf5eff4e396db9717a0350f4d562609654f2e2",
     "patchesHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
     "packages": {
         "@ghentcdh/annotated-text": {
-            "version": "1.1.1",
+            "version": "1.3.1",
             "files": {
                 "index.js": {
-                    "sourceSha256": "805f7ad39b9ce2d2f3a37ce7232960c946fbe01bdbf9f9f5c7635ad48ce1de3e",
-                    "sha256": "805f7ad39b9ce2d2f3a37ce7232960c946fbe01bdbf9f9f5c7635ad48ce1de3e"
+                    "sourceSha256": "7409a65b6d82be93260501797fcc8a18ce38270ef0f5b7613c280747e258b682",
+                    "sha256": "7409a65b6d82be93260501797fcc8a18ce38270ef0f5b7613c280747e258b682"
                 },
                 "index.css": {
-                    "sourceSha256": "2b975073a206bcc3a7e815962384cc2ba801ef6f3b5bf6588b484dcc21256d24",
-                    "sha256": "2b975073a206bcc3a7e815962384cc2ba801ef6f3b5bf6588b484dcc21256d24"
+                    "sourceSha256": "d5b27f0e752b9f137a4e6d13378f5460ab64fd8401afa1d6560083653c0d905c",
+                    "sha256": "d5b27f0e752b9f137a4e6d13378f5460ab64fd8401afa1d6560083653c0d905c"
                 },
                 "package.json": {
-                    "sourceSha256": "af3da4b68c8c986a5767878ffbf31d79cac98d140e742145ca0de5d040a4b9d6",
-                    "sha256": "af3da4b68c8c986a5767878ffbf31d79cac98d140e742145ca0de5d040a4b9d6"
+                    "sourceSha256": "d8a2e149728aa11a3a75d53c24b3892e840f3197eefc61ac5680a9b6aebb08b6",
+                    "sha256": "d8a2e149728aa11a3a75d53c24b3892e840f3197eefc61ac5680a9b6aebb08b6"
                 },
-                "LICENCE": {
+                "LICENSE": {
                     "sourceSha256": "30e5da051ce31bd46e9f420c74c05e3328c2bf6ebbbdc90e469521034f349493",
                     "sha256": "30e5da051ce31bd46e9f420c74c05e3328c2bf6ebbbdc90e469521034f349493"
                 }

@@ -63,7 +63,7 @@ unreachable via legacy `/{perspective}/{id}` URLs.
 
 ## Dependencies
 
-`@ghentcdh/annotated-text` 1.1.1 is vendored under
+`@ghentcdh/annotated-text` 1.3.1 is vendored under
 `vendor/@ghentcdh/annotated-text/` (declared in `deps.json`, downloaded
 by `npm run vendorize`, with exact versions and hashes in `deps.lock.json`).
 Use `npm run vendorize -- --extension=text-annotations --update` to update it
@@ -76,7 +76,7 @@ not involved.
 
 `@ghentcdh/annotated-text` is **MIT**-licensed, built at the
 [Ghent Centre for Digital Humanities](https://www.ghentcdh.ugent.be/)
-(see the vendored [LICENCE](vendor/@ghentcdh/annotated-text/LICENCE) and
+(see the vendored [LICENSE](vendor/@ghentcdh/annotated-text/LICENSE) and
 [release provenance](THIRD-PARTY-NOTICES.md)).
 
 Module installation is explicit: the entrypoint exports `register(api)`. See [architecture and plugin migration](../../../ARCHITECTURE.md).
